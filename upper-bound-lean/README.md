@@ -68,7 +68,7 @@ and automated-tooling disclosure).
 - `Cerny/Bound.lean`: Dyadic tower exponents (`kgExp`..`kPsi`, `kKHalf`, `kηHalf`, `bExp`, `c0Exp`, `c0`, `c0_pos`, `c0_lt_eighth`).
 - `Cerny/ExplicitCore.lean`: Finitary `sec21_explicit_from`, `sec21_explicit`, `setup_explicit`, `deg2_explicit`, `spectral_classes_dyadic`, `caseA_explicit`, `caseB_explicit`, `step_unif_explicit`, `caseA_half_from`, and `caseA_half`.
 - `Cerny/ExplicitMain.lean`: `contra_I_explicit`, `contra_mid_explicit`, `contra_half_explicit`, `cerny_main_explicit`, `Rmax_bound_explicit`, `limsup_Rmax_le_explicit`, and `limsup_Rmax_lt`.
-- `Challenge.lean`: Target statement `Cerny.limsup_Rmax_le_explicit` (`sorry`-stub by design).
+- `Challenge.lean`: Standalone target statement `Cerny.limsup_Rmax_le_explicit` (`sorry`-stub by design; imports only `Mathlib` and inlines the definitions from `Cerny/Defs.lean` and `Cerny/Bound.lean`).
 - `Solution.lean` / `Cerny.lean`: Identical proof entry points importing `Cerny.ExplicitMain`.
 
 ## Build and Verification
