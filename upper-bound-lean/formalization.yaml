@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit Asymptotic Upper Bound for Cerny's Reset Threshold (C_106a)"
+  description: >-
+    Lean 4.36.0 and Mathlib v4.36.0 formalization proving the explicit asymptotic
+    upper bound Filter.limsup (fun n => (Cerny.Rmax n : Real) / n^3) atTop <=
+    1/8 - c0 for the worst-case reset threshold of n-state synchronizing
+    deterministic automata (teorth/optimizationproblems constant 106a), where
+    c0 = 1 / 2^c0Exp > 0 is an explicitly defined dyadic rational (exponent
+    c0Exp : Nat given by closed-form recursion) in Cerny/Bound.lean. Adapting
+    the finite combinatorial core of the Apache-2.0 cerny-conjecture Lean 4
+    formalization, this package replaces the 11 ultrafilter/compactness modules
+    with three finitary explicit-threshold modules (Bound, ExplicitCore,
+    ExplicitMain; ExplicitCore incorporates adapted lemmas from Sec21Asymp,
+    Sum18, and TauB).
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "68Q45"
+    - "05C99"
+
+sources:
+  - title: "Reset thresholds of synchronizing automata are at most (1/8 - delta) n^3 (paper and Lean 4 formalization, Apache-2.0)"
+    id: "https://doi.org/10.5281/zenodo.25196201"
+    type: "other"
+    location: "https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/09e46014c5e1c9388ea591b0a5da7dc595f62f40/cerny-conjecture/lean"
+    authors:
+      - "A. Gu"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Upstream commit 09e46014c5e1c9388ea591b0a5da7dc595f62f40 (paper at
+      8de96b397df3a1233734d6718872470f262b1a76, Zenodo 14 Dec 2026,
+      doi:10.5281/zenodo.25196201; [Gu2026] in teorth/optimizationproblems
+      constants/106a.md). Provides the 19 finite core modules (Defs, Basic,
+      ShortWord, Ranks, Choose, Chain, CliqueCore, Clique, Relations, Closure,
+      Section45, Section6, Sec21, Return, Degree, Spectral, FirstHalf, General,
+      Calc18) for the qualitative limsup R_n / n^3 < 1/8 theorem.
+  - title: "Maximum reset threshold of synchronizing automata (teorth/optimizationproblems, constant 106a)"
+    id: "https://teorth.github.io/optimizationproblems/constants/106a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/106a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Problem specification for C_106a. Published upper bounds prior to [Gu2026]:
+      Frankl (1982) / Pin (1983) (n^3 - n)/6 (constant 1/6), Szykula (2018)
+      ~0.1664 n^3, and Shitov (2019) (7/48 + 15625/798768) n^3 ~0.1654 n^3;
+      Cerny's conjecture (1964) asserts R_n = (n - 1)^2 (constant 0).
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Automated tooling assisted G. Du with migrating the upstream Apache-2.0
+        modules to Lean 4.36.0 module format and with drafting the finitary
+        explicit-gap replacements (Bound.lean, ExplicitCore.lean,
+        ExplicitMain.lean; ~180 KB combined) in place of the 11 upstream
+        ultrafilter/compactness modules. G. Du set the explicit-gap target,
+        reviewed the statement fidelity against Cerny/Defs.lean and
+        Cerny/Bound.lean, verified upstream Apache-2.0 attribution, and checked
+        the final kernel verification results.
+
+status:
+  scope: >-
+    Proof of Cerny.limsup_Rmax_le_explicit (limsup Rmax(n) / n^3 <= 1/8 - c0,
+    with c0 = 1 / 2^c0Exp > 0) in Lean 4.36.0 module format (lakefile.toml sets
+    maxHeartbeats = 0) without native_decide or custom axioms, where Solution
+    does not import Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Cerny.limsup_Rmax_le_explicit"
+      file: "Cerny/ExplicitMain.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    Strengthens the qualitative statement limsup R_n / n^3 < 1/8 by providing an
+    explicitly defined dyadic rational gap c0 = 1 / 2^c0Exp > 0 (exponent
+    c0Exp : Nat given by closed-form recursion, of iterated-exponential tower
+    scale); the qualitative inequality Cerny.limsup_Rmax_lt is retained as a
+    corollary.
+
+review:
+  status: "unreviewed"
+
+alignment:
+  namespace: "Cerny"
+  statements:
+    - source: "Explicit asymptotic upper bound on Cerny reset threshold: limsup R_n / n^3 <= 1/8 - c0"
+      lean: "Cerny.limsup_Rmax_le_explicit"
+      module: "Solution"
+      status: "proved"
+      note: "Proves Filter.limsup (fun n : ℕ => (Rmax n : ℝ) / (n : ℝ) ^ 3) atTop ≤ 1 / 8 - c0 with c0 = 1 / (2 : ℝ) ^ c0Exp > 0."
