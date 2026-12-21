@@ -57,7 +57,15 @@ sources:
       ~0.1664 n^3, and Shitov (2019) (7/48 + 15625/798768) n^3 ~0.1654 n^3;
       Cerny's conjecture (1964) asserts R_n = (n - 1)^2 (constant 0).
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/09e46014c5e1c9388ea591b0a5da7dc595f62f40/cerny-conjecture/lean"
+    relationship: "adapts"
+    note: >-
+      Reuses the 19 finite core modules of the Apache-2.0 cerny-conjecture
+      Lean 4 formalization at commit 09e46014c5e1c9388ea591b0a5da7dc595f62f40
+      (which proves limsup R_n / n^3 < 1/8 qualitatively) and replaces its 11
+      ultrafilter/compactness modules to prove the explicit bound
+      limsup R_n / n^3 <= 1/8 - c0.
 
 automation:
   methods:
